@@ -44,11 +44,9 @@
 
 <script setup lang="ts">
 import { ref, computed, onBeforeUnmount } from 'vue';
-import { bubbleSortWithSteps, BubbleSortStep } from '../Algorithms/bubbleSort';
-
+const steps : string[] = [];
 const size = 12;
 const source = ref<number[]>(randomArray(size));
-const steps = ref<BubbleSortStep[]>([]);
 const stepIndex = ref(0);
 const isPlaying = ref(false);
 const timer = ref<number | null>(null);
@@ -58,15 +56,12 @@ function randomArray(len: number) {
   return Array.from({ length: len }, () => Math.floor(Math.random() * 90) + 10);
 }
 
-function buildSteps() {
-  steps.value = bubbleSortWithSteps(source.value);
-  stepIndex.value = 0;
-}
+
 
 function randomize() {
   pause();
   source.value = randomArray(size);
-  buildSteps();
+
 }
 
 function reset() {
