@@ -1,34 +1,52 @@
 <template>
-  <nav class="alg-menu" aria-label="Algorithm selection">
-    <h2 class="title">Algorithms</h2>
-    <ul>
-      <li>
-        <button class="alg-btn" @click="go('bubble-sort')" :class="{ active: activeId === 'bubble-sort' }">
-          Bubble Sort
-        </button>
+  <nav aria-label="Algorithm selection" class="w-56 p-4 pb-6 bg-slate-800 text-slate-100 flex flex-col gap-3">
+    <h2 class="text-xs font-semibold tracking-wider uppercase text-slate-300">Algorithms</h2>
+    <h3 class="text-[10px] font-semibold tracking-widest uppercase text-slate-400">Sorting</h3>
+    <ul class="flex flex-col gap-1 text-sm">
+      <li @click="select('bubble-sort')"
+          class="px-2 py-1 rounded cursor-pointer hover:bg-slate-700/70 transition-colors select-none">
+        Bubble Sort
       </li>
-
+      <li @click="select('merge-sort')"
+          class="px-2 py-1 rounded cursor-pointer hover:bg-slate-700/70 transition-colors select-none">
+        Merge Sort
+      </li>
+      <li @click="select('quick-sort')"
+          class="px-2 py-1 rounded cursor-pointer hover:bg-slate-700/70 transition-colors select-none">
+        Quick Sort
+      </li>
+      <li @click="select('heap-sort')"
+          class="px-2 py-1 rounded cursor-pointer hover:bg-slate-700/70 transition-colors select-none">
+        Heap Sort
+      </li>
     </ul>
   </nav>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { AlgorithmMeta } from '../Algorithms/models';
+import { bubbleSortMeta } from '../Algorithms/bubbleSort';
+import { mergeSortMeta } from '../Algorithms/mergeSort';
+import { quickSortMeta } from '../Algorithms/quickSort';
+import { heapSortMeta } from '../Algorithms/heapSort';
 
-const activeId = ref('bubble-sort');
+const algos: Record<string, AlgorithmMeta> = {
+  'bubble-sort': bubbleSortMeta,
+  'merge-sort': mergeSortMeta,
+  'quick-sort': quickSortMeta,
+  'heap-sort': heapSortMeta
+};
 
-function go(id: string) {
-  activeId.value = id;
+const emit = defineEmits<{
+  (e: 'select', meta: AlgorithmMeta): void;
+}>();
+
+
+function select(name: string) {
+  emit('select', algos[name]);
 }
 </script>
 
 <style scoped>
-.alg-menu { width: 220px; padding: 1rem 1rem 2rem; background: #1f2933; color:#f5f7fa; display:flex; flex-direction:column; gap: .75rem; }
-.title { font-size:1rem; letter-spacing:.5px; font-weight:600; margin:0 0 .25rem; text-transform:uppercase; color:#cbd2d9; }
-ul { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.25rem; }
-.alg-btn { all:unset; cursor:pointer; padding:.55rem .7rem; border-radius:4px; font-size:.85rem; line-height:1.1; background:transparent; color:#f5f7fa; transition:background .15s, color .15s; }
-.alg-btn:hover { background:#323f4b; }
-.alg-btn.active { background:#42b883; color:#fff; }
-.alg-btn:focus-visible { outline:2px solid #42b883; outline-offset:2px; }
-@media (max-width: 720px) { .alg-menu { width: 170px; padding:.75rem; } }
+/* Tailwind utilities handle styling; keep empty block for scoped context if needed */
 </style>

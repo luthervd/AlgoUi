@@ -1,9 +1,9 @@
 <template>
   <div class="layout">
-    <AlgorithmMenu />
+  <AlgorithmMenu @select="onSelect" />
     <section class="app-shell">
       <main class="content">
-        <Home />
+      <AlgorithmMeta v-if="meta" :meta="meta" />
       </main>
     </section>
   </div>
@@ -11,7 +11,17 @@
 
 <script setup lang="ts">
 import AlgorithmMenu from './components/AlgorithmMenu.vue';
-import Home from './components/Home.vue';
+import AlgorithmMeta from './components/AlgorithmMeta.vue';
+import { ref } from 'vue';
+import type { AlgorithmMeta as AlgoMeta } from './Algorithms/models';
+
+const meta = ref<AlgoMeta | undefined>(undefined);
+
+function onSelect(metaPayload: AlgoMeta) {
+    if(metaPayload){
+      meta.value = metaPayload
+    }
+}
 </script>
 
 <style scoped>

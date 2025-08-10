@@ -1,22 +1,4 @@
-// Central definitions for algorithm metadata & Bubble Sort
-// (Copied from Home.vue; original code left intact there as requested.)
-
-export interface AlgorithmComplexity {
-  best: string;
-  average: string;
-  worst: string;
-  space: string;
-  stable: boolean;
-  adaptive: boolean;
-}
-
-export interface AlgorithmMeta {
-  id: string;
-  name: string;
-  tagline: string;
-  description: string;
-  complexity: AlgorithmComplexity;
-}
+import { AlgorithmMeta, VisitableAlgo } from "./models.js";
 
 export const bubbleSortMeta: AlgorithmMeta = {
   id: 'bubble-sort',
@@ -34,18 +16,8 @@ export const bubbleSortMeta: AlgorithmMeta = {
   }
 };
 
-// Simple bubble sort implementation producing steps (useful for future visualization)
-export interface BubbleSortStep<T = number> {
-  pass: number;
-  i: number; // comparison index
-  swapped: boolean;
-  array: T[];
-  done: boolean;
-}
-
-export function bubbleSortWithSteps(input: number[]): BubbleSortStep[] {
+export function bubbleSort(input: number[], update: Function) {
   const a = [...input];
-  const steps: BubbleSortStep[] = [];
   let n = a.length;
   let done = false;
   for (let pass = 0; pass < n && !done; pass++) {
@@ -56,22 +28,19 @@ export function bubbleSortWithSteps(input: number[]): BubbleSortStep[] {
         [a[i], a[i + 1]] = [a[i + 1], a[i]];
         swapped = true;
         swappedInPass = true;
+        update(a);
       }
-      steps.push({ pass, i, swapped, array: [...a], done: false });
     }
     if (!swappedInPass) {
       done = true;
-      steps.push({ pass, i: n - pass - 2, swapped: false, array: [...a], done: true });
     }
   }
-  // Ensure final marked step
-  if (!steps.length || !steps[steps.length - 1].done) {
-    steps.push({ pass: steps.length ? steps[steps.length - 1].pass : 0, i: -1, swapped: false, array: [...a], done: true });
-  }
-  return steps;
 }
 
-export default {
-  meta: bubbleSortMeta,
-  sortWithSteps: bubbleSortWithSteps
-};
+export class SteppableBubbleSort implements VisitableAlgo<[]>
+{
+  run(data: []): void {
+     
+  }
+
+}
